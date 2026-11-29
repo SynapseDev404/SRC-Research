@@ -343,7 +343,7 @@
                 <div class="hidden lg:flex flex-1 items-center justify-between max-w-4xl pl-4">
                     <button onclick="navigate('home')" data-nav="home" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-cyan-300 hover:bg-white/5 transition-colors whitespace-nowrap">Home</button>
                     <button onclick="navigate('about')" data-nav="about" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-cyan-300 hover:bg-white/5 transition-colors whitespace-nowrap">About Us</button>
-
+                    <button onclick="navigate('team')" data-nav="team" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-cyan-300 hover:bg-white/5 transition-colors whitespace-nowrap">Meet the Team</button>
                     <!-- Programs Dropdown -->
                     <div class="relative group">
                         <button class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-cyan-300 hover:bg-white/5 transition-colors inline-flex items-center gap-1 whitespace-nowrap">
@@ -452,7 +452,7 @@
                     <button onclick="navigate('leadership')" class="block w-full text-left py-2 text-sm font-medium text-slate-200 hover:text-cyan-300">Leadership Program</button>
                 </div>
             </div>
-
+            <button onclick="navigate('team')" class="block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white/5">Meet the Team</button>
             <div class="px-4 py-2">
                 <div class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-400 mb-2">Opportunities</div>
                 <div class="space-y-1 pl-3 border-l-2 border-cyan-500/30">
@@ -535,6 +535,7 @@
                     <ul class="space-y-2.5 text-sm text-slate-300/80">
                         <li><button onclick="navigate('home')" class="hover:text-cyan-300 transition-colors">Home</button></li>
                         <li><button onclick="navigate('about')" class="hover:text-cyan-300 transition-colors">About Us</button></li>
+                        <li><button onclick="navigate('team')" class="hover:text-cyan-300 transition-colors">Meet the Team</button></li>
                         <li><button onclick="navigate('events')" class="hover:text-cyan-300 transition-colors">Events</button></li>
                         <li><button onclick="navigate('join')" class="hover:text-cyan-300 transition-colors">Join Us</button></li>
                         <li><button onclick="navigate('contact')" class="hover:text-cyan-300 transition-colors">Contact Us</button></li>
@@ -864,6 +865,73 @@
 
         // Complete Multi-Page Route Definitions
         const PAGES = {
+            team: () => `
+    <section class="relative hero-gradient text-white py-20 overflow-hidden border-b border-cyan-500/20">
+        <canvas id="hero-constellation" class="absolute inset-0 w-full h-full pointer-events-none opacity-65"></canvas>
+        <div class="absolute inset-0 science-grid opacity-35 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
+            <span class="inline-block px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-xs font-mono text-cyan-300 uppercase tracking-widest">
+                Our People
+            </span>
+
+            <h1 class="font-display font-extrabold text-4xl sm:text-6xl mt-6 mb-5">
+                Meet the <span class="text-cyan-300">Team</span>
+            </h1>
+
+            <p class="text-lg text-slate-300 max-w-2xl mx-auto">
+                Meet the people behind the Student Research Collective who help students explore, research, and lead.
+            </p>
+
+            <div id="ambient-quote-box" class="mt-6 min-h-[82px]"></div>
+        </div>
+    </section>
+
+    <section class="relative cosmic-dark-surface py-20">
+        <div class="absolute inset-0 science-grid opacity-30 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <h2 class="font-display font-bold text-3xl text-center mb-3">
+                Our Leadership Team
+            </h2>
+
+            <p class="text-slate-400 text-center mb-12">
+                Team profiles and biographies coming soon.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                ${Array.from({length: 6}, (_, i) => `
+                    <div class="glass-card-surreal card-hover rounded-3xl p-8 text-center">
+
+                        <div class="w-36 h-36 mx-auto mb-6 rounded-full bg-sri-navy border-2 border-cyan-400/40 flex items-center justify-center">
+                            <svg class="w-16 h-16 text-cyan-300/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <circle cx="12" cy="8" r="4" stroke-width="1.5"/>
+                                <path d="M4 21v-2a8 8 0 0116 0v2" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <h3 class="font-display font-bold text-xl text-white">
+                            Team Member ${i + 1}
+                        </h3>
+
+                        <p class="text-cyan-300 text-sm font-semibold mt-2">
+                            Position Coming Soon
+                        </p>
+
+                        <div class="w-12 h-px bg-cyan-500/40 mx-auto my-5"></div>
+
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Biography and team responsibilities will be added once the profile is finalized.
+                        </p>
+
+                    </div>
+                `).join('')}
+
+            </div>
+        </div>
+    </section>
+`,
             // 1. HOME PAGE
             home: () => `
                 <!-- SECTION 1: HERO SECTION (Vertical Split-Screen with Floating Telemetry & Cycling Quotes) -->
