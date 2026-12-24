@@ -1,0 +1,31 @@
+{
+  "name": "src-research",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tailwindcss -c tailwind.config.cjs -o dist/site.css --minify",
+    "migrate": "node --env-file-if-exists=.env server.mjs --migrate",
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SynapseDev404/SRC-Research.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SynapseDev404/SRC-Research/issues"
+  },
+  "homepage": "https://github.com/SynapseDev404/SRC-Research#readme",
+  "dependencies": {
+    "better-auth": "^1.7.32",
+    "nodemailer": "^11.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "smtp-server": "^3.23.1",
+    "tailwindcss": "^3.4.19"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24.15.0"
+  }
+}
