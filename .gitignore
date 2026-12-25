@@ -4,3 +4,7 @@ data/
 dist/
 test-results/
 playwright-report/
+
+# Never commit Google service account keys
+service-account*.json
+src-events-integration-*.json

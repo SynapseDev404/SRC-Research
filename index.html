@@ -1847,75 +1847,44 @@
                     <div class="hidden lg:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[36rem] h-[36rem] rounded-full border border-cyan-400/15 animate-spin-slow pointer-events-none"></div>
 
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 relative z-10 reveal-on-scroll">
-                        <!-- Category Filter Bar -->
                         <div class="glass-panel-dark rounded-3xl p-5 sm:p-6 border border-cyan-400/30 flex flex-wrap items-center justify-between gap-4 shadow-xl shadow-cyan-500/10">
-                            <div class="flex flex-wrap items-center gap-2.5">
-                                <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-300 mr-2">EVENT TRACKS:</span>
-                                <button onclick="filterEvents('all', this)" class="event-filter-btn px-4 py-2 rounded-full text-xs font-semibold quantum-cta-gradient text-white shadow-md shadow-cyan-500/25 transition-all">All Events</button>
-                                <button onclick="filterEvents('workshops', this)" class="event-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-sri-obsidian/80 border border-cyan-400/35 text-cyan-200 hover:border-cyan-300 transition-all">Workshops</button>
-                                <button onclick="filterEvents('research', this)" class="event-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-sri-obsidian/80 border border-indigo-400/35 text-indigo-200 hover:border-indigo-300 transition-all">Research Events</button>
-                                <button onclick="filterEvents('outreach', this)" class="event-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-sri-obsidian/80 border border-sky-400/35 text-sky-200 hover:border-sky-300 transition-all">Community Outreach</button>
-                                <button onclick="filterEvents('info', this)" class="event-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-sri-obsidian/80 border border-blue-400/35 text-blue-200 hover:border-blue-300 transition-all">Information Sessions</button>
+                            <div class="flex flex-wrap items-center gap-2.5" role="group" aria-label="Filter by event type">
+                                <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-300 mr-2">EVENT TYPE:</span>
+                                ${['All Events', 'Webinar', 'Workshop', 'Competition', 'Meeting', 'Volunteering', 'Other'].map((type, i) => `
+                                    <button type="button" data-event-filter="${type}" aria-pressed="${i === 0}" class="event-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all ${i === 0 ? 'quantum-cta-gradient text-white shadow-md shadow-cyan-500/25' : 'bg-sri-obsidian/80 border border-cyan-400/35 text-cyan-200 hover:border-cyan-300'}">${type}</button>
+                                `).join('')}
                             </div>
-                            <span class="font-mono text-[11px] text-cyan-300/80 uppercase tracking-widest hidden sm:inline">SYNC // LIVE FEED</span>
+                            <label class="flex items-center gap-2 text-sm text-slate-200">
+                                Status
+                                <select id="event-status" class="bg-sri-navy border border-cyan-400/35 rounded-xl px-3 py-2 text-sm text-white">
+                                    <option value="all">All statuses</option>
+                                    <option>Upcoming</option>
+                                    <option>Completed</option>
+                                    <option>Postponed</option>
+                                    <option>Cancelled</option>
+                                </select>
+                            </label>
                         </div>
 
-                        <!-- Prominent Futuristic Empty-State Box -->
-                        <div class="glass-card-surreal rounded-[2.25rem] border-2 border-cyan-400/35 border-t-4 border-t-cyan-400 p-10 sm:p-16 text-center max-w-4xl mx-auto relative overflow-hidden shadow-2xl shadow-cyan-500/15">
-                            <div class="absolute inset-0 science-grid opacity-25 pointer-events-none"></div>
-                            <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-cyan-500/15 blur-3xl pointer-events-none"></div>
-                            <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none"></div>
-
-                            <div class="relative z-10 space-y-6">
-                                <div class="w-20 h-20 rounded-3xl quantum-cta-gradient text-white flex items-center justify-center mx-auto shadow-xl shadow-cyan-500/30">
-                                    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                    </svg>
-                                </div>
-
-                                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 font-mono text-xs text-cyan-300 uppercase tracking-widest">
-                                    <span class="w-2 h-2 rounded-full bg-sri-cyan animate-ping"></span>
-                                    UPCOMING SCHEDULE // INITIALIZING
-                                </div>
-
-                                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
-                                    New opportunities are on the way. Check back soon for upcoming SRC events.
-                                </h2>
-
-                                <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-                                    We are currently putting together our first round of student research workshops, STEM info sessions, and community outreach dates. Reach out or join our collective to be the first to know when registration opens.
-                                </p>
-
-                                <div class="flex flex-col sm:flex-row justify-center gap-4 pt-3">
-                                    <button onclick="navigate('join')" class="px-8 py-4 rounded-full text-sm sm:text-base font-bold text-white quantum-cta-gradient shadow-lg shadow-cyan-500/25 hover:opacity-95 transition-all">
-                                        Get Involved Early
-                                    </button>
-                                    <button onclick="navigate('contact')" class="px-8 py-4 rounded-full text-sm sm:text-base font-semibold text-white bg-sri-obsidian/80 border border-cyan-400/35 hover:border-cyan-300 hover:bg-white/10 transition-all">
-                                        Request Event Updates
-                                    </button>
-                                </div>
+                        <div id="events-feed" aria-busy="true">
+                            <div id="event-notice" role="status" aria-live="polite" class="text-sm text-slate-300 mb-6">Loading events…</div>
+                            <div id="event-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                            <div id="event-empty" hidden class="glass-card-surreal rounded-[2.25rem] border-2 border-cyan-400/35 border-t-4 border-t-cyan-400 p-8 sm:p-12 text-center max-w-4xl mx-auto shadow-2xl shadow-cyan-500/15">
+                                <h2 id="event-empty-title" class="font-display font-extrabold text-2xl sm:text-3xl text-white"></h2>
+                                <p id="event-empty-description" class="text-base text-slate-300 max-w-2xl mx-auto leading-relaxed mt-4"></p>
+                                <button id="event-retry" type="button" hidden class="mt-6 px-7 py-3.5 rounded-full text-sm font-semibold text-white quantum-cta-gradient shadow-lg shadow-cyan-500/25 hover:opacity-95 transition-all">Try Again</button>
                             </div>
                         </div>
 
-                        <!-- Upcoming Event Format Preview Boxes -->
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-4">
-                            ${[
-                                { track: 'workshops', tag: 'FORMAT 01', accent: 'border-t-cyan-400', badge: 'text-cyan-300 bg-cyan-500/15 border-cyan-400/30', title: 'Workshops', desc: 'Hands-on coding, lab methodology, and scientific writing clinics led by student organizers and mentors.' },
-                                { track: 'research', tag: 'FORMAT 02', accent: 'border-t-indigo-400', badge: 'text-indigo-300 bg-indigo-500/15 border-indigo-400/30', title: 'Research Events', desc: 'Project feedback roundtables, paper discussion groups, and student research showcase sessions.' },
-                                { track: 'outreach', tag: 'FORMAT 03', accent: 'border-t-sky-400', badge: 'text-sky-300 bg-sky-500/15 border-sky-400/30', title: 'Community Outreach', desc: 'Local STEM demos, youth science activities, and collaborative service projects in our community.' },
-                                { track: 'info', tag: 'FORMAT 04', accent: 'border-t-blue-400', badge: 'text-blue-300 bg-blue-500/15 border-blue-400/30', title: 'Information Sessions', desc: 'Live Q&As walking through the Explorer, Scholar, and Leadership tracks and how to get started.' }
-                            ].map(box => `
-                                <div data-event-track="${box.track}" class="event-format-card glass-card-surreal rounded-3xl p-7 card-hover border border-cyan-400/30 border-t-4 ${box.accent} flex flex-col justify-between space-y-4 shadow-xl">
-                                    <div class="space-y-3">
-                                        <span class="inline-block px-3 py-1 rounded-full border font-mono text-[11px] font-semibold ${box.badge}">${box.tag}</span>
-                                        <h3 class="font-display font-bold text-xl text-white">${box.title}</h3>
-                                        <p class="text-sm text-slate-300 leading-relaxed">${box.desc}</p>
-                                    </div>
-                                    <div class="pt-3 border-t border-white/10 font-mono text-[11px] text-slate-400 uppercase tracking-wider">
-                                        DATES ANNOUNCING SOON
-                                    </div>
-                                </div>
-                            `).join('')}
+                        <div class="glass-panel-dark rounded-3xl p-6 sm:p-8 border border-cyan-400/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+                            <div>
+                                <h2 class="font-display font-bold text-xl text-white">Get involved with SRC</h2>
+                                <p class="text-sm text-slate-300 mt-2">Join the collective or contact us with questions about upcoming events.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <button onclick="navigate('join')" class="px-7 py-3.5 rounded-full text-sm font-bold text-white quantum-cta-gradient shadow-lg shadow-cyan-500/25 hover:opacity-95 transition-all">Join Us</button>
+                                <button onclick="navigate('contact')" class="px-7 py-3.5 rounded-full text-sm font-semibold text-white bg-sri-obsidian/80 border border-cyan-400/35 hover:border-cyan-300 hover:bg-white/10 transition-all">Contact Us</button>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -2303,22 +2272,134 @@
             });
         }
 
-        // Interactive Filter for Events Page Format Cards
-        function filterEvents(track, btnEl) {
-            document.querySelectorAll('.event-filter-btn').forEach(btn => {
-                btn.className = 'event-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-sri-obsidian/80 border border-cyan-400/35 text-cyan-200 hover:border-cyan-300 transition-all';
-            });
-            if (btnEl) {
-                btnEl.className = 'event-filter-btn px-4 py-2 rounded-full text-xs font-semibold quantum-cta-gradient text-white shadow-md shadow-cyan-500/25 transition-all';
+        // Live Events page: only text nodes and validated HTTP(S) links are rendered.
+        function initEventsFeed() {
+            const root = document.getElementById('events-feed');
+            if (!root) return;
+            const list = root.querySelector('#event-list');
+            const notice = root.querySelector('#event-notice');
+            const empty = root.querySelector('#event-empty');
+            const retry = root.querySelector('#event-retry');
+            const status = document.getElementById('event-status');
+            const filters = [...document.querySelectorAll('[data-event-filter]')];
+            let chosen = 'All Events';
+            let events = null;
+            let loading = false;
+
+            const element = (tag, classes, value) => {
+                const node = document.createElement(tag);
+                node.className = classes;
+                if (value !== undefined) node.textContent = value;
+                return node;
+            };
+            const action = (label, value, primary) => {
+                if (!value) return null;
+                try {
+                    const url = new URL(value);
+                    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) return null;
+                    const a = element('a', primary
+                        ? 'px-5 py-2.5 rounded-full text-sm font-semibold text-white quantum-cta-gradient shadow-lg shadow-cyan-500/25 hover:opacity-95 transition-all'
+                        : 'px-5 py-2.5 rounded-full text-sm font-semibold text-cyan-200 border border-cyan-400/35 hover:bg-white/10 transition-all', label);
+                    a.href = url.href;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    return a;
+                } catch { return null; }
+            };
+            const displayDate = date => {
+                const day = new Date(date + 'T00:00:00Z');
+                return Number.isNaN(day.getTime()) ? date : new Intl.DateTimeFormat('en-US', {
+                    weekday: 'short', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+                }).format(day);
+            };
+            const displayTime = value => {
+                const [hour, minute] = String(value).split(':').map(Number);
+                return `${hour % 12 || 12}:${String(minute).padStart(2, '0')} ${hour >= 12 ? 'PM' : 'AM'}`;
+            };
+            const makeCard = event => {
+                const card = element('article', 'glass-card-surreal rounded-3xl p-6 sm:p-7 card-hover border border-cyan-400/30 border-t-4 border-t-cyan-400 flex flex-col gap-4 shadow-xl min-w-0');
+                const badges = element('div', 'flex flex-wrap items-center justify-between gap-2');
+                badges.append(element('span', 'font-mono text-xs text-cyan-300 uppercase tracking-wider', event.type));
+                badges.append(element('span', 'px-3 py-1 rounded-full text-xs font-semibold bg-white/5 border border-cyan-400/30 text-slate-200', event.status));
+                card.append(badges, element('h3', 'font-display font-bold text-xl sm:text-2xl text-white break-words', event.name));
+                if (event.description) card.append(element('p', 'text-sm text-slate-300 leading-relaxed whitespace-pre-line break-words', event.description));
+                const details = element('dl', 'space-y-3 text-sm border-t border-white/10 pt-4 break-words');
+                const detail = (label, value) => {
+                    const group = element('div', 'space-y-1');
+                    group.append(element('dt', 'font-mono text-xs uppercase text-cyan-300', label),
+                        element('dd', 'text-slate-200', value));
+                    details.append(group);
+                };
+                detail('Date', displayDate(event.date));
+                detail('Time', displayTime(event.startTime) + (event.endTime ? ' – ' + displayTime(event.endTime) : '') + ' (' + event.timeZone + ')');
+                if (event.location) detail('Location', event.location);
+                card.append(details);
+                const links = element('div', 'mt-auto flex flex-wrap gap-2 pt-2');
+                const register = event.status === 'Upcoming' ? action('Register', event.registrationLink, true) : null;
+                const feedback = event.status === 'Completed' ? action('Give Feedback', event.feedbackLink, false) : null;
+                if (register) links.append(register);
+                if (feedback) links.append(feedback);
+                if (links.childElementCount) card.append(links);
+                return card;
+            };
+            function showEmpty(title, description, canRetry = false) {
+                root.querySelector('#event-empty-title').textContent = title;
+                root.querySelector('#event-empty-description').textContent = description;
+                retry.hidden = !canRetry;
+                empty.hidden = false;
             }
-            document.querySelectorAll('.event-format-card').forEach(card => {
-                const cardTrack = card.getAttribute('data-event-track');
-                if (track === 'all' || cardTrack === track) {
-                    card.classList.remove('hidden');
-                } else {
-                    card.classList.add('hidden');
+            function render() {
+                if (!events) return;
+                list.replaceChildren();
+                empty.hidden = true;
+                const visible = events.filter(event => (chosen === 'All Events' || event.type === chosen) &&
+                    (status.value === 'all' || event.status === status.value));
+                notice.textContent = visible.length + (visible.length === 1 ? ' event' : ' events');
+                visible.forEach(event => list.append(makeCard(event)));
+                if (!visible.length) {
+                    if (!events.length) showEmpty('New opportunities are on the way.', 'Check back soon for upcoming SRC events.');
+                    else showEmpty('No matching events', 'Select another event type or status.');
                 }
+            }
+            for (const button of filters) button.addEventListener('click', () => {
+                chosen = button.dataset.eventFilter;
+                for (const filter of filters) {
+                    const active = filter === button;
+                    filter.setAttribute('aria-pressed', String(active));
+                    filter.className = 'event-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all ' +
+                        (active ? 'quantum-cta-gradient text-white shadow-md shadow-cyan-500/25' :
+                            'bg-sri-obsidian/80 border border-cyan-400/35 text-cyan-200 hover:border-cyan-300');
+                }
+                render();
             });
+            status.addEventListener('change', render);
+            async function load() {
+                if (loading || !root.isConnected) return;
+                loading = true;
+                events = null;
+                root.setAttribute('aria-busy', 'true');
+                empty.hidden = true;
+                list.replaceChildren();
+                notice.textContent = 'Loading events…';
+                try {
+                    const response = await fetch('/api/events', { signal: AbortSignal.timeout(25000) });
+                    if (!response.ok) throw new Error('Unavailable');
+                    const result = await response.json();
+                    if (!Array.isArray(result.events)) throw new Error('Invalid response');
+                    events = result.events;
+                    if (root.isConnected) render();
+                } catch {
+                    if (root.isConnected) {
+                        notice.textContent = 'Events unavailable';
+                        showEmpty('We could not load the event schedule.', 'Please try again in a moment.', true);
+                    }
+                } finally {
+                    loading = false;
+                    root.setAttribute('aria-busy', 'false');
+                }
+            }
+            retry.addEventListener('click', load);
+            load();
         }
 
         // Honest Contact Form Handler (No Fake Submissions)
@@ -2338,6 +2419,7 @@
             const renderer = PAGES[pageKey] || PAGES.home;
             if (container) {
                 container.innerHTML = renderer();
+                if (pageKey === 'events') initEventsFeed();
             }
 
             // Close mobile menu if open

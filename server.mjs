@@ -7,6 +7,7 @@ import { APIError } from 'better-auth/api';
 import { fromNodeHeaders, toNodeHandler } from 'better-auth/node';
 import { getMigrations } from 'better-auth/db/migration';
 import nodemailer from 'nodemailer';
+import { createEventsReader } from './events.mjs';
 
 const env = process.env;
 for (const key of ['BETTER_AUTH_URL', 'BETTER_AUTH_SECRET', 'SMTP_HOST', 'MAIL_FROM']) {
@@ -59,6 +60,7 @@ if (process.argv.includes('--migrate')) {
     database.close();
 } else {
     const api = toNodeHandler(auth);
+    const getEvents = createEventsReader();
     const pages = new Set(['/', '/index.html', '/signup', '/login', '/forgot', '/reset', '/verified', '/account']);
     const assets = new Map([
         ['/auth.js', ['auth.js', 'application/javascript']],
@@ -75,6 +77,20 @@ if (process.argv.includes('--migrate')) {
             if (url.pathname.startsWith('/api/auth/')) {
                 req.headers['x-src-client-ip'] = req.socket.remoteAddress;
                 return await api(req, res);
+            }
+            if (url.pathname === '/api/events') {
+                res.setHeader('Content-Type', 'application/json; charset=utf-8');
+                if (req.method !== 'GET') {
+                    res.setHeader('Allow', 'GET');
+                    return res.writeHead(405).end(JSON.stringify({ error: 'Method not allowed.' }));
+                }
+                try {
+                    const events = await getEvents();
+                    return res.writeHead(200).end(JSON.stringify({ events }));
+                } catch {
+                    console.error('SRC events feed unavailable.');
+                    return res.writeHead(503).end(JSON.stringify({ error: 'Events temporarily unavailable.' }));
+                }
             }
             if (req.method === 'GET' && pages.has(url.pathname)) {
                 if (url.pathname === '/account' && !await auth.api.getSession({ headers: fromNodeHeaders(req.headers) })) {

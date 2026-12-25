@@ -47,3 +47,42 @@ Run `npm run build`, `npx playwright install chromium`, and `npm test`. Alternat
 | .env.example, .gitignore | Configuration template and private or generated file exclusions |
 | playwright.config.mjs, tests/account.spec.mjs | End-to-end browser and email tests |
 | README.md | Setup and operation |
+
+## Events feed (Google Sheets)
+
+The server exposes a public, read-only `GET /api/events` endpoint. It returns
+`{"events":[...]}` with the published rows from the configured Google Sheet.
+The sheet and service account credentials must remain private; the browser
+never connects to Google directly. Configure the following in the existing
+server-only `.env` (do not overwrite the authentication settings):
+
+- `SRC_EVENTS_SPREADSHEET_ID`: the ID from the Events spreadsheet URL.
+- `SRC_EVENTS_RANGE`: defaults to `Events!A1:M`.
+- `GOOGLE_APPLICATION_CREDENTIALS`: absolute path to the service account JSON
+  file, outside the repository. Alternatively, inject `GOOGLE_SERVICE_ACCOUNT_JSON`
+  as a deployment secret. Never add either secret to client code or Git.
+
+Enable the Google Sheets API in the Google Cloud project and share the sheet
+with the service account as Viewer. The integration requests the read-only
+Sheets OAuth scope. No Google account credentials are needed in the frontend.
+Unpublished rows, empty rows, and rows lacking required valid fields are
+excluded. Duplicate published IDs or unexpected sheet headers return an error.
+Only use standard date/time cells and an IANA timezone such as America/Chicago.
+Use plain URLs in registration and feedback columns. A 30-second cache limits
+Google API requests; edits appear on the next fetch after that cache expires.
+
+Example response (illustrative):
+
+```json
+{"events":[{"id":"kickoff","name":"Kickoff webinar","description":"Welcome","date":"2026-12-24","startTime":"12:00","endTime":"13:00","timeZone":"America/Chicago","type":"Webinar","location":"Online","registrationLink":"https://example.com/register","feedbackLink":null,"status":"Upcoming"}]}
+```
+
+Dates use YYYY-MM-DD and local times use HH:mm. The timezone identifies the
+local event timezone; the frontend must not assume times are UTC. End time and
+links can be null. Render text as text, not raw HTML. Handle loading, an empty
+events array, and the generic HTTP 503 error state. Non-GET methods return 405.
+The Events page is available at `/#events` and through the existing Events navigation. It displays published events, filters by exact sheet type and status, and offers registration for upcoming events and feedback for completed events.
+
+Run `node --test tests/events.unit.mjs` to verify the parser and OAuth flow
+against synthetic responses, then start the server normally and visit
+`http://127.0.0.1:3000/api/events` to verify your real Google connection.
